@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS WMS — Autonomous Warehouse & Fulfillment Intelligence Platform</title>
+  <meta name="description" content="Next-generation autonomous warehouse management system with real-time stock preemption, FEFO batch allocation, TSP picking optimization, and dynamic exception handling.">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📦</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-info">
+          <h1>NEXUS WMS</h1>
+          <span>Autonomous Platform</span>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li>
+          <a class="nav-item active" data-tab="dashboard" id="nav-dashboard">
+            <span>📊</span>
+            <span>Command Center</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="orders" id="nav-orders">
+            <span>🛒</span>
+            <span>Order Matrix</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="decisions" id="nav-decisions">
+            <span>🧠</span>
+            <span>Decision Hub</span>
+            <span class="nav-badge ai-badge" id="ai-conflict-badge" style="display: none;">1 DEFICIT</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="digital_twin" id="nav-digital-twin">
+            <span>🗺️</span>
+            <span>Digital Twin Map</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="terminal" id="nav-terminal">
+            <span>👷</span>
+            <span>Picker Terminal</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="inventory" id="nav-inventory">
+            <span>📦</span>
+            <span>Inventory & Batches</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="dispatch" id="nav-dispatch">
+            <span>🚚</span>
+            <span>Carrier Dispatch</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-item" data-tab="analytics" id="nav-analytics">
+            <span>📈</span>
+            <span>Operational Analytics</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="connection-status">
+          <span class="status-dot" id="connection-dot"></span>
+          <span id="connection-text">CONNECTING...</span>
+        </div>
+        <div style="margin-top: 6px; font-size: 0.7rem; color: #64748b; font-family: var(--font-mono);">
+          HUB: SILICON VALLEY WH-01
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-title">
+          <h2 id="view-title">Executive Command Center</h2>
+        </div>
+
+        <div class="header-actions">
+          <!-- Warehouse Live Shift Clock -->
+          <div style="font-family: var(--font-mono); font-size: 0.85rem; color: #60a5fa; background: rgba(59,130,246,0.1); padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid rgba(59,130,246,0.3);">
+            🕒 <span id="warehouse-clock">12:00:00</span> UTC
+          </div>
+
+          <!-- Sound Toggle -->
+          <button id="btn-toggle-sound" class="btn-action" style="font-size: 0.78rem; padding: 5px 10px;">
+            🔊 Sound: On
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Viewport -->
+      <div class="viewport-content" id="viewport-container">
+        <!-- Rendered by app.js component router -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Application Script (ES6 Modules) -->
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
